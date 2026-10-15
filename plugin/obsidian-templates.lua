@@ -97,13 +97,22 @@ vim.api.nvim_create_user_command("NewWork", function()
         vim.notify("Silo folder no longer exists", vim.log.levels.ERROR)
         return
       end
-      local folder = vault .. "/" .. silo .. "/" .. name
+      local path = silo .. "/" .. name
+      local folder = vault .. "/" .. path
       if vim.fn.getftype(folder) ~= "" then
         vim.notify("Work folder already exists", vim.log.levels.ERROR)
         return
       end
 
       local notes = {
+        ["overview.md"] = {
+          "# " .. name, "",
+          "# Work notes",
+          "- [[" .. path .. "/work log|Work log]]",
+          "- [[" .. path .. "/to-do|Tasks]]",
+          "- [[" .. path .. "/tab group|Links]]",
+          "- [[" .. path .. "/slack chats|Conversations]]",
+        },
         ["slack chats.md"] = {
           "# Slack chats", "",
           "## Work channel", "",
