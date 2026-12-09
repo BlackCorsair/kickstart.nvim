@@ -672,7 +672,7 @@ do
   ---@type table<string, vim.lsp.Config>
   local servers = {
     -- clangd = {},
-    -- gopls = {},
+    gopls = {},
     -- pyright = {},
     -- rust_analyzer = {},
     --
@@ -681,6 +681,7 @@ do
     --
     -- But for many setups, the LSP (`ts_ls`) will work just fine
     -- ts_ls = {},
+
 
     stylua = {}, -- Used to format Lua code
 
@@ -748,6 +749,31 @@ do
     vim.lsp.enable(name)
   end
 end
+
+-- CUSTOM LSP FOR NIX --
+vim.lsp.config("nixd", {
+  cmd = { "nixd" },
+  settings = {
+    nixd = {
+      nixpkgs = {
+        expr = "import <nixpkgs> { }",
+      },
+      formatting = {
+        command = { "nixfmt" },
+      },
+      options = {
+        nixos = {
+          -- For non-flake /etc/nixos/configuration.nix setups:
+          expr = '(import <nixpkgs/nixos> { }).options',
+          -- For flake-based setups, use instead:
+          -- expr = '(builtins.getFlake "/etc/nixos").nixosConfigurations.YOUR_HOSTNAME.options',
+        },
+      },
+    },
+  },
+})
+
+vim.lsp.enable("nixd")
 
 -- ============================================================
 -- SECTION 6: FORMATTING
